@@ -2,6 +2,5 @@
 .env
 .env.*
 
-# Only site/ is served; these are repo docs.
+# Only site/ is served; this is a repo doc.
 README.md
-CLAUDE.md

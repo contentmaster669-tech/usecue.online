@@ -1,5 +1,5 @@
 .env
 .env.*
-
 .vercel
 .DS_Store
+Thumbs.db

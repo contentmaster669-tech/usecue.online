@@ -1,47 +1,32 @@
-# Cue — ordering site
+# UseCue — usecue.online
 
-The marketing and checkout site for **Cue Honesty Check**, a one-time-purchase
-Claude Skill that makes Claude audit its own draft for sycophancy and
-hallucination. Live at `https://usecue.online`.
+Static site for UseCue: a catalog of Claude Code skills, each with its own page.
+Plain HTML/CSS/JS, no build step. `vercel.json` serves the `site/` folder.
 
-It is a static site: plain HTML, one stylesheet, no build step. Checkout and
-file delivery are handled entirely by Lemon Squeezy.
+## Layout
 
-## Files
-
-| File | What it is |
+| Path | What it is |
 |---|---|
-| `site/index.html` | The landing + ordering page |
-| `site/products.js` | **Product data** — name, price, tagline, checkout link |
-| `site/styles.css` | All styles; the colour palette is at the top |
-| `site/privacy.html` | Privacy Policy (draft placeholder) |
-| `site/terms.html` | Terms of Service (draft placeholder) |
-| `vercel.json` | Serves `site/` as static files, with clean URLs (`/privacy`) |
+| `site/index.html` | Homepage and skill catalog |
+| `site/css/shared.css` | Shared design system used by every page |
+| `site/js/shared.js` | Shared behaviour: mobile menu, lazy videos, sound buttons, sticky Buy bar |
+| `site/skills/3d-shorts-studio/` | 3D Shorts Studio page, its demo videos and preview image |
+| `site/skills/index.html` | Sends `/skills/` to the catalog |
 
-## Common edits
+## Add a skill
 
-- **Price, name or checkout link** → `site/products.js`. Nothing else in the
-  site hardcodes them.
-- **Colours** → the `:root` block at the top of `site/styles.css`.
-- **Demo video** → `site/index.html`, search for `DEMO VIDEO GOES HERE`.
-- **Add a second product** → append an entry to `PRODUCTS` in
-  `site/products.js`, then build the card list where `index.html` says
-  `MORE PRODUCTS`.
+1. Copy `site/skills/3d-shorts-studio/` to `site/skills/<new-skill>/` and replace its content.
+2. In `site/index.html`, copy the block marked `SKILL CARD` and point it at the new folder.
 
-## Run locally
+## Before launch
+
+Fill in the placeholders in the HTML: Meta Pixel and GA snippets, the Gumroad link on
+every Buy button, `#LICENSE_TERMS_URL`, and `[REFUND_POLICY_TEXT]`.
+
+## Preview locally
 
 ```bash
 cd site
-python -m http.server 8765
-# open http://127.0.0.1:8765
-```
-
-Any static file server works. Note that `/privacy` (without `.html`) only
-resolves on Vercel, where `cleanUrls` is on; the site itself links to
-`privacy.html`, which works everywhere.
-
-## Deploy
-
-```bash
-vercel --prod
+python -m http.server 8080
+# open http://127.0.0.1:8080
 ```

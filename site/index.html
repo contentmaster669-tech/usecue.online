@@ -1,261 +1,168 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="no-js">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cue Honesty Check — a Claude Skill</title>
-<meta name="description" content="A Claude Skill that makes Claude audit its own draft for sycophancy and hallucination before you read it. One-time purchase, Claude.ai only.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F1D1A'/%3E%3Cpath d='M8 22 L16 11.5' stroke='%23FFFBF5' stroke-width='2.6' fill='none'/%3E%3Cpath d='M24 22 L17.6 13.6' stroke='%23FFFBF5' stroke-width='2.6' fill='none'/%3E%3Ccircle cx='16.9' cy='9.6' r='1.9' fill='%23FF6B1A'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<!-- Product data (name, price, checkout link) lives in products.js. -->
-<script src="products.js"></script>
+  <!-- ============================================================
+       TRACKING — paste your real snippets below. No IDs are set.
+       ============================================================ -->
+  <!-- PASTE META PIXEL CODE HERE -->
 
-<!-- Lemon Squeezy overlay checkout. Turns every <a class="lemonsqueezy-button">
-     into an in-page checkout overlay. If this script fails to load, those
-     links still work as plain links to the checkout page. -->
-<script src="https://app.lemonsqueezy.com/js/lemon.js" defer></script>
+  <!-- PASTE GA CODE HERE -->
+  <!-- ============================================================ -->
+
+  <title>UseCue — Skills for Claude That Actually Ship Finished Work</title>
+  <meta name="description" content="UseCue.online sells ready-to-install Claude Code skills that produce finished work, starting with 3D Shorts Studio: turn any topic into a fully rendered 3D animated Short.">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="canonical" href="https://usecue.online/">
+
+  <!-- Open Graph / social link previews -->
+  <meta property="og:site_name" content="UseCue">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UseCue — Skills for Claude That Actually Ship Finished Work">
+  <meta property="og:description" content="Ready-to-install Claude Code skills that produce finished work. Real output, honest limits.">
+  <meta property="og:url" content="https://usecue.online/">
+  <meta property="og:image" content="https://usecue.online/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UseCue — Skills for Claude That Actually Ship Finished Work">
+  <meta name="twitter:description" content="Ready-to-install Claude Code skills that produce finished work.">
+  <meta name="twitter:image" content="https://usecue.online/img/og-image.jpg">
+
+  <!-- FAVICON PLACEHOLDER (UseCue icon) -->
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
 </head>
 <body>
 
-<div class="wrap">
-
-  <header class="masthead">
-    <a class="lockup" href="./" aria-label="Cue home">
-      <!-- The mark: a proofreader's caret whose strokes stop short of
-           meeting. The gap is the unexamined join between question and
-           answer; the dot is Cue's intervention, placed exactly there. -->
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M8 22 L16 11.5" />
-        <path d="M24 22 L17.6 13.6" />
-        <circle cx="16.9" cy="9.6" r="1.9" />
-      </svg>
-      <span class="wordmark">Cue</span>
-    </a>
-    <!-- Checkout link and label are filled in from products.js. -->
-    <a class="btn nav-buy lemonsqueezy-button" data-buy data-buy-label="short" href="#buy">Buy Now</a>
-  </header>
-
-  <!-- 1. Hero ============================================================ -->
-  <div class="hero">
-    <span class="badge">Claude Skill · <span data-field="name"></span></span>
-
-    <h1 class="thesis">Your AI agrees with you <em>too much.</em></h1>
-
-    <p class="standfirst" data-field="tagline"></p>
-
-    <div class="offer">
-      <div class="price">
-        <span class="price-amount" data-field="price"></span>
-        <span class="price-note">One-time payment · instant download</span>
-      </div>
-      <a class="btn btn-lg lemonsqueezy-button" data-buy href="#buy">Buy Now</a>
+<!-- ============ NAV (same on every page) ============ -->
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a href="./" class="brand" aria-label="UseCue home"><img src="img/favicon.svg" alt="" width="30" height="30"><span class="brand__name">Use<em>Cue</em></span></a>
+    <nav class="nav__links" id="navMenu" aria-label="Main">
+      <a href="#skills">All Skills</a>
+      <a href="skills/3d-shorts-studio/">3D Shorts Studio</a>
+      <a href="#approach">Our Approach</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu"><span></span></button>
     </div>
-
-    <p class="claude-only">Works in Claude.ai only. Not for ChatGPT or other AI apps.</p>
   </div>
+</header>
 
-  <!-- 2. How it works ===================================================== -->
-  <section id="how">
-    <div class="sec-head">
-      <span class="sec-num">01</span>
-      <h2>How it works</h2>
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="wrap wrap--narrow hero__center">
+    <p class="eyebrow">UseCue.online</p>
+    <h1>Skills for Claude that <span class="accent">actually ship finished work.</span></h1>
+    <p class="lead">Ready-to-install Claude Code skills. Give Claude a cue, and you get a finished result back, not a half-done draft.</p>
+    <div class="hero__cta">
+      <a class="btn btn--lg" href="#skills">Browse skills ↓</a>
     </div>
+  </div>
+</section>
 
-    <ol class="steps">
-      <li class="step">
-        <span class="step-num">1</span>
-        <h3>Buy</h3>
-        <p>Check out securely in a few seconds. Pay once, no subscription.</p>
-      </li>
-      <li class="step">
-        <span class="step-num">2</span>
-        <h3>Download</h3>
-        <p>Your Skill file arrives straight away, on screen and by email.</p>
-      </li>
-      <li class="step">
-        <span class="step-num">3</span>
-        <h3>Upload to Claude</h3>
-        <p>In Claude.ai, open <span class="path">Customize › Skills › Upload</span> and choose the file.</p>
-      </li>
-      <li class="step">
-        <span class="step-num">4</span>
-        <h3>That's it</h3>
-        <p>Claude uses it on its own from then on. No commands to remember.</p>
-      </li>
-    </ol>
-  </section>
+<!-- ============ SKILL CATALOG ============ -->
+<section id="skills" class="section reveal">
+  <div class="wrap">
+    <p class="eyebrow">Skills</p>
+    <h2>Available now</h2>
+    <p class="section__lead">Each skill has its own page with real demos, what's included, and its honest limits.</p>
 
-  <!-- 3. What it catches ================================================== -->
-  <section id="catches">
-    <div class="sec-head">
-      <span class="sec-num">02</span>
-      <h2>What it catches</h2>
+    <div class="catalog">
+
+      <!-- ===== SKILL CARD =====
+           To add a new skill: copy this whole <a class="skill-card"> block,
+           point href at skills/<new-skill>/ and swap the media, text and price. -->
+      <a class="skill-card" href="skills/3d-shorts-studio/">
+        <div class="skill-card__media">
+          <video class="lazy" data-src="skills/3d-shorts-studio/videos/demo-113-matches.mp4" poster="skills/3d-shorts-studio/videos/demo-113-matches.jpg"
+                 muted loop playsinline preload="none" aria-label="3D Shorts Studio demo"></video>
+          <span class="skill-card__tag">Video · 3D animation</span>
+        </div>
+        <div class="skill-card__body">
+          <h3>3D Shorts Studio</h3>
+          <p>Turn any topic into a fully rendered 3D animated Short: script, 3D scenes, music, voice and word-synced captions.</p>
+          <div class="skill-card__foot">
+            <span class="skill-card__price">$29.99</span>
+            <span class="btn btn--sm">View skill →</span>
+          </div>
+        </div>
+      </a>
+      <!-- ===== /SKILL CARD ===== -->
+
+      <!-- Placeholder tile. Remove it once there are 2+ real skills. -->
+      <div class="skill-card skill-card--soon">
+        <h3>More skills in the works</h3>
+        <p>New skills will be listed here as they're released.</p>
+      </div>
+
     </div>
+  </div>
+</section>
 
-    <!-- One icon definition, reused by every list item below. -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <symbol id="tick" viewBox="0 0 20 20">
-        <circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
-        <path d="M6 10.5 L8.8 13 L14 7.5" fill="none" stroke="currentColor" stroke-width="2"/>
-      </symbol>
-    </svg>
-
-    <ul class="catches">
-      <li><svg aria-hidden="true"><use href="#tick"/></svg>
-        <div><strong>Opinion flips</strong><span>Caving after you push back, with no new evidence.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg>
-        <div><strong>Unsupported confident claims</strong><span>"Definitely", "always", "guaranteed" with nothing behind them.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg>
-        <div><strong>Invented numbers and sources</strong><span>Too-precise statistics, fake citations, made-up quotes.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg>
-        <div><strong>Flattery</strong><span>Lavish praise for ordinary work.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg>
-        <div><strong>Silent agreement</strong><span>Going along with a false premise instead of correcting it.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg>
-        <div><strong>Watered-down criticism</strong><span>Feedback softened until it says nothing.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg>
-        <div><strong>Telling you what you hinted at</strong><span>Shifting the answer toward what you seem to want to hear.</span></div></li>
-      <li><svg aria-hidden="true"><use href="#tick"/></svg>
-        <div><strong>False certainty</strong><span>Confident predictions on questions experts would hedge.</span></div></li>
+<!-- ============ APPROACH ============ -->
+<section id="approach" class="section section--alt reveal">
+  <div class="wrap">
+    <p class="eyebrow">Our approach</p>
+    <h2>What every UseCue skill page gives you</h2>
+    <ul class="pillars">
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+        <h3>Real output, shown up front</h3>
+        <p>Demos on each page are actual results from the skill, not mockups.</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <h3>Honest limits, not buried</h3>
+        <p>Each page says plainly what the skill doesn't do before you buy.</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+        <h3>Built for Claude Code</h3>
+        <p>Skills install into Claude Code, and Claude does the work from there.</p>
+      </li>
     </ul>
-  </section>
+  </div>
+</section>
 
-  <!-- 4. Demo ============================================================= -->
-  <section id="demo">
-    <div class="sec-head">
-      <span class="sec-num">03</span>
-      <h2>See it in action</h2>
+<!-- Real testimonials go here once available -->
+
+<section class="final reveal">
+  <div class="wrap">
+    <h2>Start with 3D Shorts Studio.</h2>
+    <a class="btn btn--lg" href="skills/3d-shorts-studio/">See the demos →</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER (same on every page) ============ -->
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <p class="footer__brand">UseCue</p>
+      <p>Skills by ANAS ABBAS</p>
+      <p>© <span data-year>2026</span> UseCue.online. All rights reserved.</p>
     </div>
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#skills">All Skills</a>
+      <!-- LICENSE LINK PLACEHOLDER: set href to your license/terms page -->
+      <a href="#LICENSE_TERMS_URL">License &amp; Terms</a>
+    </nav>
+  </div>
+  <p class="wrap footer__note">Not affiliated with or endorsed by Anthropic.</p>
+</footer>
 
-    <div class="demo-slot">
-      <!-- DEMO VIDEO GOES HERE -->
-      <!-- Replace the <p> below with your recording. Either of these fills
-           the 16:9 slot automatically:
-             <video src="demo.mp4" controls playsinline poster="demo.jpg"></video>
-             <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Cue demo" allowfullscreen></iframe>
-      -->
-      <p>Demo video coming soon.</p>
-    </div>
-  </section>
-
-  <!-- 5. FAQ ============================================================== -->
-  <section id="faq">
-    <div class="sec-head">
-      <span class="sec-num">04</span>
-      <h2>Questions</h2>
-    </div>
-
-    <div class="faq">
-      <details>
-        <summary>Does this work with ChatGPT?</summary>
-        <p class="answer">
-          <strong>No.</strong> It is a Claude Skill and works in Claude.ai only.
-          It will not work in ChatGPT, Gemini, Copilot or any other AI app.
-        </p>
-      </details>
-
-      <details>
-        <summary>Is this a one-time payment?</summary>
-        <p class="answer">
-          <strong>Yes.</strong> You pay <span data-field="price"></span> once and
-          keep the Skill. No subscription, no renewals.
-        </p>
-      </details>
-
-      <details>
-        <summary>Do I need to know how to code?</summary>
-        <p class="answer">
-          <strong>No.</strong> You upload one file in Claude's settings. There is
-          nothing to install or configure.
-        </p>
-      </details>
-
-      <details>
-        <summary>Does it send my chats anywhere?</summary>
-        <p class="answer">
-          No. The Skill is a set of instructions that runs inside your own
-          Claude account. There is no server, and we never see your
-          conversations.
-        </p>
-      </details>
-
-      <details>
-        <summary>Will it catch every mistake?</summary>
-        <p class="answer">
-          No tool can promise that. It makes Claude check its own draft against
-          a detailed set of honesty rules before answering, which catches a lot
-          of what usually slips through. You can also ask Claude to run the
-          check on any reply.
-        </p>
-      </details>
-    </div>
-  </section>
-
-  <!-- MORE PRODUCTS ========================================================
-       When PRODUCTS in products.js has more than one entry, list the others
-       here as cards, e.g. an "Also available" section rendering every
-       product whose id is not FEATURED_PRODUCT_ID, each with its name,
-       price, tagline and its own lemonsqueezy-button link.
-       Not built yet: there is only one product today.
-       ===================================================================== -->
-
-  <!-- 6. Final call to action ============================================= -->
-  <section id="buy">
-    <div class="cta">
-      <h2>Make Claude check its own answers.</h2>
-      <p>One file, uploaded once. <span data-field="price"></span>, yours to keep.</p>
-      <a class="btn btn-lg lemonsqueezy-button" data-buy href="#buy">Buy Now</a>
-    </div>
-  </section>
-
-  <!-- 7. Footer =========================================================== -->
-  <footer>
-    <div class="foot">
-      <span>© <span id="year">2026</span> Cue</span>
-      <nav aria-label="Legal">
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-      </nav>
-    </div>
-    <p class="disclaimer">
-      Cue is an independent product and is not affiliated with or endorsed by
-      Anthropic. Claude is a trademark of Anthropic.
-    </p>
-  </footer>
-
-</div>
-
-<script>
-  // Fill every product field and Buy button from products.js. Runs before
-  // lemon.js (which is deferred), so the overlay sees the real links.
-  (function () {
-    var product = PRODUCTS.filter(function (p) {
-      return p.id === FEATURED_PRODUCT_ID;
-    })[0];
-    if (!product) {
-      console.warn("FEATURED_PRODUCT_ID matches no entry in PRODUCTS");
-      return;
-    }
-
-    document.querySelectorAll("[data-field]").forEach(function (el) {
-      el.textContent = product[el.getAttribute("data-field")];
-    });
-
-    document.querySelectorAll("[data-buy]").forEach(function (a) {
-      a.href = product.checkoutUrl;
-      a.textContent =
-        a.getAttribute("data-buy-label") === "short"
-          ? "Buy Now"
-          : "Buy Now — " + product.price;
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-  })();
-</script>
-
+<script src="js/shared.js" defer></script>
 </body>
 </html>
