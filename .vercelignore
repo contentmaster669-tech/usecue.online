@@ -2,5 +2,7 @@
 .env
 .env.*
 
-# Only site/ is served; this is a repo doc.
+# Only site/ is served; these are sources, tooling and docs.
 README.md
+src/
+tools/

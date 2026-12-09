@@ -68,7 +68,13 @@
         if (o === btn) return;
         var ov = document.getElementById(o.dataset.target); if (ov) ov.muted = true; setState(o, false);
       });
-      load(v);
+      if (turnOn && v.dataset.full) {
+        // Swap the short silent preview for the full Short with sound (downloaded only now)
+        v.removeAttribute("data-src");
+        v.src = v.dataset.full; v.removeAttribute("data-full"); v.preload = "auto";
+      } else {
+        load(v);
+      }
       if (turnOn) v.currentTime = 0;
       v.muted = !turnOn; tryPlay(v); setState(btn, turnOn);
     });
