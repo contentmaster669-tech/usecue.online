@@ -17,7 +17,7 @@
   <meta name="author" content="UseCue">
   <meta name="publisher" content="UseCue">
   <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
-  <meta name="theme-color" content="#0b0b0d">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://usecue.online/">
 
   <!-- Open Graph / Twitter link previews -->
@@ -37,15 +37,13 @@
   <meta name="twitter:image" content="https://usecue.online/img/og-image.jpg">
   <meta name="twitter:image:alt" content="Frames from 3D animated Shorts made with UseCue's 3D Shorts Studio skill">
 
-  <!-- FAVICON PLACEHOLDER (UseCue icon) -->
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="apple-touch-icon" href="img/logo-512.png">
 
-  <!-- Fonts are self-hosted (see @font-face in the CSS, font-display: swap); preloaded so text renders fast -->
-  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Font is self-hosted (see @font-face in the CSS) and preloaded so text renders fast -->
+  <link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Shared UseCue design system. Edit src/shared.css, then run: node tools/build.mjs -->
-  <link rel="stylesheet" href="css/shared.min.css?v=0c1ed853aa">
+  <link rel="stylesheet" href="css/shared.min.css?v=753d6d77c6">
 
   <!-- Structured data (schema.org) -->
   <script type="application/ld+json">
@@ -100,9 +98,9 @@
 <!-- ============ NAV (same on every page) ============ -->
 <header class="nav">
   <div class="wrap nav__inner">
-    <a href="./" class="brand" aria-label="UseCue home"><img src="img/favicon.svg" alt="UseCue logo" width="30" height="30"><span class="brand__name">Use<em>Cue</em></span></a>
+    <a href="./" class="brand" aria-label="UseCue home"><img src="img/favicon.svg" alt="" width="30" height="30"><span class="brand__name">UseCue</span></a>
     <nav class="nav__links" id="navMenu" aria-label="Main">
-      <a href="#skills">All Skills</a>
+      <a href="#skills">All skills</a>
       <a href="skills/3d-shorts-studio/">3D Shorts Studio</a>
       <a href="#about">About UseCue</a>
     </nav>
@@ -114,96 +112,91 @@
 
 <main>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="hero__glow" aria-hidden="true"></div>
-  <div class="wrap wrap--narrow hero__center">
-    <h1><span class="eyebrow">UseCue · Claude Code skills</span> Skills for Claude that <span class="accent">actually ship finished work.</span></h1>
+<!-- ============ STORE HEAD ============ -->
+<section class="store-head hero">
+  <div class="wrap">
+    <h1>Skills for Claude that actually ship finished work.</h1>
     <p class="lead">UseCue (usecue.online) sells ready-to-install Claude Code skills. Each skill turns a short prompt into a finished result, not a half-done draft.</p>
-    <div class="hero__cta">
-      <a class="btn btn--lg" href="#skills">Browse Claude Code skills</a>
-    </div>
   </div>
 </section>
 
-<!-- ============ SKILL CATALOG ============ -->
-<section id="skills" class="section reveal">
-  <div class="wrap">
-    <p class="eyebrow">Skills</p>
-    <h2>Which Claude Code skills does UseCue sell?</h2>
-    <p class="section__lead">Each UseCue skill has its own page with real demos, the price, what's included and the skill's honest limits.</p>
+<!-- ============ THE SHELF (skill catalog) ============ -->
+<section id="skills" class="shelf">
+  <div class="wrap shelf__row">
 
-    <div class="catalog">
-
-      <!-- ===== SKILL CARD =====
-           To add a new skill: copy this whole <a class="skill-card"> block,
-           point href at skills/<new-skill>/ and swap the media, text and price.
-           Also add the skill to the ItemList structured data in <head> and to sitemap.xml. -->
-      <a class="skill-card" href="skills/3d-shorts-studio/">
-        <div class="skill-card__media">
-          <video class="lazy" data-src="skills/3d-shorts-studio/videos/teaser-113-matches.mp4" poster="skills/3d-shorts-studio/videos/teaser-113-matches.jpg"
-                 muted loop playsinline preload="none" aria-label="3D Shorts Studio demo: a 3D stadium Short"></video>
-          <span class="skill-card__tag">Video · 3D animation</span>
-        </div>
-        <div class="skill-card__body">
-          <h3>3D Shorts Studio</h3>
-          <p>Turns any topic into a fully rendered 3D animated Short: script, 3D scenes, music, voice and word-synced captions.</p>
-          <div class="skill-card__foot">
-            <span class="skill-card__price">$29.99</span>
-            <span class="btn btn--sm">View 3D Shorts Studio</span>
+    <!-- ===== SKILL PACK =====
+         To add a new skill: copy this whole <article class="shelf-pack"> block,
+         give it a new code (UC-02...), point the links at skills/<new-skill>/,
+         set its line colour with style="--pack:#xxxxxx" and swap media, text and price.
+         Also add the skill to the ItemList structured data in <head> and to sitemap.xml. -->
+    <article class="shelf-pack">
+      <div class="pack-field pack__front">
+        <p class="pack__strip"><span>UC-01 · A Claude Code skill</span><span>Video · 3D animation</span></p>
+        <h2 class="pack__title"><a href="skills/3d-shorts-studio/"><span class="pack__name cond">3D Shorts Studio</span></a></h2>
+        <div class="pack__window">
+          <div class="window">
+            <video id="shelfVideo" class="lazy" data-src="skills/3d-shorts-studio/videos/teaser-113-matches.mp4" poster="skills/3d-shorts-studio/videos/teaser-113-matches.jpg"
+                   muted loop playsinline preload="none" aria-label="3D Shorts Studio demo: a 3D stadium Short"></video>
           </div>
+          <a class="sticker" href="skills/3d-shorts-studio/#pricing" aria-label="3D Shorts Studio costs $29.99: see pricing">
+            <span class="sticker__price">$29.99</span><span class="sticker__label">One-time</span>
+          </a>
+          <p class="window__legal">Actual output shown</p>
         </div>
-      </a>
-      <!-- ===== /SKILL CARD ===== -->
+        <p class="pack__lead">Turns any topic into a fully rendered 3D animated Short: script, 3D scenes, music, voice and word-synced captions.</p>
+        <div class="pack__cta">
+          <a class="btn" href="skills/3d-shorts-studio/">View 3D Shorts Studio <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </article>
+    <!-- ===== /SKILL PACK ===== -->
 
-      <!-- Placeholder tile. Remove it once there are 2+ real skills. -->
-      <div class="skill-card skill-card--soon">
-        <h3>More skills in the works</h3>
+    <!-- Unprinted pack. Remove it once there are 2+ real skills. -->
+    <div class="blank-pack">
+      <div>
+        <h2>More skills in the works</h2>
         <p>New UseCue skills will be listed here as they're released.</p>
       </div>
+      <p class="blank-pack__code">UC-02 · Not printed yet</p>
+    </div>
 
+  </div>
+  <div class="shelf__rail">
+    <div class="wrap shelf__rail-inner">
+      <h2>Which Claude Code skills does UseCue sell?</h2>
+      <p>Each UseCue skill has its own page with real demos, the price, what's included and the skill's honest limits.</p>
     </div>
   </div>
 </section>
 
 <!-- ============ ABOUT (entity definition) ============ -->
-<section id="about" class="section section--alt reveal">
+<section id="about" class="section">
   <div class="wrap about">
-    <p class="eyebrow">About</p>
-    <h2>What is UseCue?</h2>
-    <p><strong>UseCue is an online store, at usecue.online, for skills that run inside Claude Code</strong>, Anthropic's AI coding agent. A Claude Code skill is a packaged set of instructions and scripts that Claude loads to do one specialised job from start to finish.</p>
-    <p>Every UseCue skill is built to deliver a finished piece of work, such as a rendered video, rather than a draft you still have to complete. Each skill page shows real output, the price, what's included and the skill's known limits. UseCue skills are created and sold by Anas Abbas. UseCue is independent and is not affiliated with or endorsed by Anthropic.</p>
+    <h2 class="h-section">What is UseCue?</h2>
+    <div class="about__body">
+      <p><strong>UseCue is an online store, at usecue.online, for skills that run inside Claude Code</strong>, Anthropic's AI coding agent. A Claude Code skill is a packaged set of instructions and scripts that Claude loads to do one specialised job from start to finish.</p>
+      <p>Every UseCue skill is built to deliver a finished piece of work, such as a rendered video, rather than a draft you still have to complete. Each skill page shows real output, the price, what's included and the skill's known limits. UseCue skills are created and sold by Anas Abbas. UseCue is independent and is not affiliated with or endorsed by Anthropic.</p>
+    </div>
   </div>
 </section>
 
 <!-- ============ APPROACH ============ -->
-<section id="approach" class="section reveal">
+<section id="approach" class="section section--board">
   <div class="wrap">
-    <p class="eyebrow">Our approach</p>
-    <h2>What does every UseCue skill page include?</h2>
-    <ul class="pillars">
-      <li>
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
-        <h3>Real output, shown up front</h3>
-        <p>Demos on each UseCue skill page are actual results from the skill, not mockups.</p>
-      </li>
-      <li>
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
-        <h3>Honest limits, not buried</h3>
-        <p>Each skill page states plainly what the skill doesn't do, before you buy.</p>
-      </li>
-      <li>
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
-        <h3>Built for Claude Code</h3>
-        <p>UseCue skills install into Claude Code, and Claude does the work from there.</p>
-      </li>
+    <div class="section__head">
+      <h2 class="h-section">What does every UseCue skill page include?</h2>
+    </div>
+    <ul class="standards">
+      <li><h3>Real output, shown up front</h3><p>Demos on each UseCue skill page are actual results from the skill, not mockups.</p></li>
+      <li><h3>Honest limits, not buried</h3><p>Each skill page states plainly what the skill doesn't do, before you buy.</p></li>
+      <li><h3>Built for Claude Code</h3><p>UseCue skills install into Claude Code, and Claude does the work from there.</p></li>
     </ul>
   </div>
 </section>
 
 <!-- Real testimonials go here once available -->
 
-<section class="final reveal">
+<section class="close close--field">
   <div class="wrap">
     <h2>Start with 3D Shorts Studio.</h2>
     <a class="btn btn--lg" href="skills/3d-shorts-studio/">See 3D Shorts Studio demos and pricing</a>
@@ -214,21 +207,23 @@
 
 <!-- ============ FOOTER (same on every page) ============ -->
 <footer class="footer">
-  <div class="wrap footer__inner">
-    <div>
-      <p class="footer__brand">UseCue</p>
-      <p>Claude Code skills by ANAS ABBAS</p>
-      <p>© <span data-year>2026</span> UseCue (usecue.online). All rights reserved.</p>
+  <div class="wrap">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand">UseCue</p>
+        <p>Claude Code skills by Anas Abbas</p>
+        <p>© <span data-year>2026</span> UseCue (usecue.online). All rights reserved.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#skills">All UseCue skills</a>
+        <!-- LICENSE LINK PLACEHOLDER: set href to your license/terms page -->
+        <a href="#LICENSE_TERMS_URL">License &amp; Terms</a>
+      </nav>
     </div>
-    <nav class="footer__links" aria-label="Footer">
-      <a href="#skills">All UseCue skills</a>
-      <!-- LICENSE LINK PLACEHOLDER: set href to your license/terms page -->
-      <a href="#LICENSE_TERMS_URL">License &amp; Terms</a>
-    </nav>
+    <p class="footer__note">UseCue is not affiliated with or endorsed by Anthropic.</p>
   </div>
-  <p class="wrap footer__note">UseCue is not affiliated with or endorsed by Anthropic.</p>
 </footer>
 
-<script src="js/shared.min.js?v=d500de3faf" defer></script>
+<script src="js/shared.min.js?v=85a8eeb1a8" defer></script>
 </body>
 </html>

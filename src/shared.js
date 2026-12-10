@@ -22,17 +22,6 @@
 
   var hasIO = "IntersectionObserver" in window;
 
-  // ---------- Scroll-triggered fade-ins ----------
-  var reveals = document.querySelectorAll(".reveal");
-  if (hasIO) {
-    var ro = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); ro.unobserve(e.target); } });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
-    reveals.forEach(function (el) { ro.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("is-in"); });
-  }
-
   // ---------- Videos: lazy-load (data-src), play only while on screen ----------
   function load(v) {
     if (!v.dataset.src) return;

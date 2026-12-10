@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T01:40:00Z",
+  "title": "Design System: UseCue",
+  "extensions": {
+    "colorMeta": {
+      "pack-orange": { "role": "primary", "displayName": "Pack Orange", "canonical": "#ff5a1f", "tonalRamp": ["#3a1608", "#6e2408", "#a8360c", "#e04a13", "#ff5a1f", "#ff8a5c", "#ffbb9e", "#ffe6dc"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#111111", "tonalRamp": ["#111111", "#262626", "#3d3d3a", "#5c5c58", "#80807b", "#a8a8a3", "#d0d0cc", "#f0f0ee"] },
+      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "#3d3d3a" },
+      "pack-ink-soft": { "role": "neutral", "displayName": "Pack Ink Soft", "canonical": "#3a1608" },
+      "carton-white": { "role": "neutral", "displayName": "Carton White", "canonical": "#ffffff" },
+      "shelf-grey": { "role": "neutral", "displayName": "Shelf Grey", "canonical": "#dcdfe1", "tonalRamp": ["#22272a", "#3b4246", "#5a6266", "#7d8589", "#a3aaad", "#c6cbce", "#dcdfe1", "#f1f2f3"] },
+      "kraft": { "role": "neutral", "displayName": "Kraft", "canonical": "#c9b089" },
+      "kraft-ink": { "role": "neutral", "displayName": "Kraft Ink", "canonical": "#2e2416" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Product names, store headline and closing lines; condensed 62%, uppercase." },
+      "headline": { "displayName": "Headline", "purpose": "Section questions; 75% width." },
+      "title": { "displayName": "Title", "purpose": "Step, feature and FAQ titles." },
+      "body": { "displayName": "Body", "purpose": "Reading text." },
+      "label": { "displayName": "Label", "purpose": "Pack code strips and legal lines, placed below the name." }
+    },
+    "shadows": [
+      { "name": "lift", "value": "0 28px 40px -26px rgba(17,17,17,.55), 0 2px 4px rgba(17,17,17,.12)", "purpose": "Physical objects: cartons, price tag, hovered buttons." },
+      { "name": "sticker", "value": "0 10px 18px -8px rgba(17,17,17,.45)", "purpose": "The price sticker at rest." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "All transitions." },
+      { "name": "sticker-slap", "value": "stick .7s ease-out-expo .25s", "purpose": "The one entrance moment: the price sticker lands on the pack." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "600px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "960px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button", "kind": "button", "refersTo": "button-primary",
+      "description": "Ink buy and navigation actions.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Buy now — $29.99</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;min-height:48px;padding:.85em 1.35em;border:3px solid #111;border-radius:4px;background:#111;color:#fff;font:800 1rem/1.1 Archivo,Arial,sans-serif;font-stretch:88%;text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}.ds-btn:hover{transform:translateY(-2px);box-shadow:0 28px 40px -26px rgba(17,17,17,.55)}.ds-btn:focus-visible{outline:3px solid #111;outline-offset:3px}.ds-btn:active{transform:none;box-shadow:none}"
+    },
+    {
+      "name": "Price Sticker", "kind": "custom", "refersTo": "price-sticker",
+      "description": "The buy action stuck on the pack.",
+      "html": "<a class=\"ds-sticker\" href=\"#\"><span class=\"ds-sticker__p\">$29.99</span><span class=\"ds-sticker__l\">Buy now</span></a>",
+      "css": ".ds-sticker{width:132px;height:132px;border-radius:50%;display:grid;place-content:center;text-align:center;background:#fff;color:#111;border:3px solid #111;text-decoration:none;transform:rotate(-9deg);box-shadow:0 10px 18px -8px rgba(17,17,17,.45);transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-sticker:hover{transform:rotate(-3deg) translateY(-6px) scale(1.04)}.ds-sticker:focus-visible{outline:3px solid #111;outline-offset:3px}.ds-sticker:active{transform:rotate(-6deg) scale(.97)}.ds-sticker__p{font:900 2.6rem/.9 Archivo,Arial,sans-serif;font-stretch:68%}.ds-sticker__l{font:800 .7rem Archivo,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}"
+    },
+    {
+      "name": "Skill Facts Panel", "kind": "card", "refersTo": "facts-panel",
+      "description": "Black-on-white facts label on the side of the pack.",
+      "html": "<div class=\"ds-facts\"><p class=\"ds-facts__t\">Skill Facts</p><div class=\"ds-facts__r ds-facts__r--h\"><b>Price</b><span>$29.99 one-time</span></div><div class=\"ds-facts__r\"><b>Output</b><span>Vertical MP4</span></div></div>",
+      "css": ".ds-facts{background:#fff;color:#111;border:3px solid #111;padding:20px 24px;font-family:Archivo,Arial,sans-serif;max-width:360px}.ds-facts__t{margin:0;font-weight:900;font-stretch:72%;font-size:2.6rem;line-height:.95;padding-bottom:6px;border-bottom:12px solid #111}.ds-facts__r{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1.5px solid #111}.ds-facts__r--h{border-bottom-width:6px}"
+    },
+    {
+      "name": "Pack Front", "kind": "custom", "refersTo": "pack-front",
+      "description": "The skill's line-colour front panel with product name.",
+      "html": "<div class=\"ds-pack\"><p class=\"ds-pack__n\">3D Shorts Studio</p><p class=\"ds-pack__c\">UC-01 · A Claude Code skill</p></div>",
+      "css": ".ds-pack{background:#ff5a1f;color:#111;padding:22px 34px 30px;font-family:Archivo,Arial,sans-serif;box-shadow:0 28px 40px -26px rgba(17,17,17,.55)}.ds-pack__n{margin:0;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:5rem;line-height:.86}.ds-pack__c{margin:24px 0 0;padding-top:9px;border-top:3px solid #111;font-weight:800;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}"
+    },
+    {
+      "name": "Navigation", "kind": "nav",
+      "description": "White strip with a 3px ink rule.",
+      "html": "<nav class=\"ds-nav\"><b>UseCue</b><a href=\"#\">All skills</a><a href=\"#\">FAQ</a></nav>",
+      "css": ".ds-nav{display:flex;gap:24px;align-items:center;height:68px;padding:0 24px;background:#fff;border-bottom:3px solid #111;font-family:Archivo,Arial,sans-serif}.ds-nav b{font-weight:900;font-stretch:72%;font-size:1.55rem;margin-right:auto}.ds-nav a{color:#111;font-weight:800;font-stretch:80%;text-transform:uppercase;text-decoration:none}.ds-nav a:hover{text-decoration:underline;text-decoration-thickness:3px}.ds-nav a:focus-visible{outline:3px solid #111;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Product Pack",
+    "overview": "Every UseCue skill is sold as if it were a real boxed product on a shop shelf. Its page is the carton: a front panel printed in the skill's own line colour, with the real output playing in a die-cut window, and a side panel carrying a black-on-white Skill Facts label that states the price, what's included, the requirements and what the skill does not do. The store is the shelf those cartons stand on. The system refuses the AI-tool default of near-black pages with a glowing accent, gradient text and floating phone mockups. Honesty is part of the print: limits are set at the same weight as features.",
+    "keyCharacteristics": [
+      "One saturated line colour per skill, used as whole fields, never as scattered accents.",
+      "Black ink only for type and rules; facts panels stay pure black on white.",
+      "Condensed black Archivo for product names; normal-width Archivo for reading.",
+      "Real output in die-cut windows; price as a round sticker that is the buy action."
+    ],
+    "rules": [
+      { "name": "The Line Colour Rule", "body": "A skill's colour covers whole regions (front panel, demo band, close) or nothing; never a thin accent on a neutral layout.", "section": "colors" },
+      { "name": "The Black Facts Rule", "body": "The facts panel, warnings and price tag carry no colour at all.", "section": "colors" },
+      { "name": "The Objects Lift Rule", "body": "Only things that exist as physical objects (packs, stickers, tags) cast shadows; sections and panels never do.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do give each new skill its own line colour by setting `--pack` on its page and its shelf pack.",
+      "Do keep the shelf pack identical to the front panel of its page.",
+      "Do print what a skill does not do at the same weight as what it does.",
+      "Do show real output in a die-cut window, labelled \"Real output · not a mockup\", only when it is real."
+    ],
+    "donts": [
+      "Don't put a label or kicker above a heading; pack codes go below the name.",
+      "Don't use gradient text, glows, glass or colour on the facts panel.",
+      "Don't use emoji or text glyphs as icons; draw SVG at a 2.4 stroke.",
+      "Don't invent reviews, ratings or sales figures; leave placeholders visibly marked."
+    ]
+  }
+}

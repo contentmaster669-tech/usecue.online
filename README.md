@@ -13,6 +13,7 @@ Plain static HTML/CSS/JS. `vercel.json` serves the `site/` folder; there is no s
 | `site/css/shared.min.css`, `site/js/shared.min.js` | Minified shared styles and behaviour (generated) |
 | `src/shared.css`, `src/shared.js` | Readable sources for the two files above |
 | `tools/build.mjs` | Minifies `src/` into `site/` and stamps cache-busting hashes |
+| `PRODUCT.md`, `DESIGN.md` | Product truth and the "Product pack" design system (colours, type, components) |
 
 ## Editing styles or scripts
 
