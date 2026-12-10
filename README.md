@@ -41,7 +41,7 @@ sitemap and to the `ItemList` structured data on the homepage.
 ## Before launch
 
 Fill in the placeholders in the HTML: Meta Pixel and GA snippets, the Gumroad link on
-every Buy button, `#LICENSE_TERMS_URL`, and `[REFUND_POLICY_TEXT]`.
+and every Buy button.
 
 ## Preview locally
 

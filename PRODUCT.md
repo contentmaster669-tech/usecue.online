@@ -33,7 +33,7 @@ Finished work, shown honestly. Each skill page leads with real output from the s
 ## Capabilities and Constraints
 
 - 3D Shorts Studio: $29.99 one-time, lifetime use, no subscription. Script with fact-check step, automated 3D scenes and characters, code-generated original music and SFX, voice narration, word-level caption sync, character builder from a photo (colour/shape only, no face matching), Windows tested; macOS/Linux scripts untested on hardware; renders locally; needs Claude Code set up.
-- Open placeholders the owner must fill: refund policy text, license/terms URL, tracking snippets.
+- Open placeholders the owner must fill: tracking snippets. No refund policy or license page is published; do not link to either until one exists.
 - No testimonials exist yet. Do not invent reviews, customer counts, ratings or benchmarks.
 
 ## Brand Commitments
